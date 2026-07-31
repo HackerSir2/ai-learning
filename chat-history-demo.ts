@@ -29,9 +29,9 @@ async function demo() {
 
   const history = [
     { role: 'system', content: '你是幼儿园老师' },
-    { role: 'user',   content: '什么是闭包？' },
+    { role: 'user', content: '什么是闭包？' },
     { role: 'assistant', content: '小朋友，闭包就像一个魔法盒子，里面放了小秘密，不管走到哪都能记住！' },
-    { role: 'user',   content: '能用苹果来比喻吗？' },  // ← 当前问题
+    { role: 'user', content: '能用苹果来比喻吗？' },  // ← 当前问题
   ]
 
   const reply2 = await call('qwen2.5', history)

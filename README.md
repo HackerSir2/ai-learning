@@ -22,8 +22,8 @@
 ## 学习进度
 
 - [x] 第1周：大模型基础、Prompt 基础、流式调用、对话历史
-- [ ] 第2周：Prompt 工程（few-shot / chain-of-thought） ← 当前进度
-- [ ] 第3周：Vercel AI SDK
+- [x] 第2周：Prompt 工程（few-shot / chain-of-thought / 结构化输出 / 模板函数）
+- [ ] 第3周：Vercel AI SDK ← 当前进度
 - [ ] 第4周：AI 聊天助手项目
 - [ ] 第2月：RAG 知识库问答
 - [ ] 第3月：Agent 多工具智能体

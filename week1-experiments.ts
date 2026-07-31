@@ -31,6 +31,7 @@ async function experiment1() {
     '你是一个幼儿园老师，用最简单的话解释。',
     '你是一个严格的面试官，用专业术语回答。',
     '你是一个相声演员，用搞笑的方式解释。',
+    '你是一个数学家，用严谨的的方式解释',
   ]
 
   for (const sys of systemPrompts) {
@@ -53,7 +54,7 @@ async function experiment2() {
   console.log('\n\n========== 实验2：Temperature 随机性 ==========\n')
 
   const messages = [
-    { role: 'user', content: '用一个词形容夏天' },
+    { role: 'user', content: '写一首关于夏天的诗' },
   ]
 
   for (const temp of [0, 0.7, 1.5]) {
@@ -107,8 +108,8 @@ async function experiment3() {
 // 依次跑三个实验
 async function main() {
   console.log('🧪 第1周实验开始...\n')
-  await experiment1()
-  // await experiment2()
+  // await experiment1()
+  await experiment2()
   // await experiment3()
   console.log('\n\n🎉 第1周全部完成！明天进入第2周：Prompt 工程')
 }

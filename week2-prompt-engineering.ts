@@ -6,11 +6,11 @@
 // 运行：npx tsx week2-prompt-engineering.ts
 // ============================================================
 
-const OLLAMA_URL = 'http://localhost:11434/api/chat'
+const OLLAMA_URL_WEEK2 = 'http://localhost:11434/api/chat'
 const MODEL = 'qwen2.5'
 
 async function chat(messages: Array<{ role: string; content: string }>, stream = false) {
-  const response = await fetch(OLLAMA_URL, {
+  const response = await fetch(OLLAMA_URL_WEEK2, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ model: MODEL, messages, stream }),
@@ -181,20 +181,34 @@ async function experiment3_ZeroShotCoT() {
 }
 
 // ============================================================
-// 实验4：结构化 Few-shot（工程中最常用的模式）
+// 实验4：结构化 Few-shot（工程实战）
 // 场景：你有一个用户列表，想让 AI 帮你做情感分析
+// 坑：模型常把 JSON 包在 ```json 代码块里、还附赠一堆解释文字
+//     导致 JSON.parse 直接挂。工程里必须做"提取 + 兜底"
 // ============================================================
+function extractJson(text: string): any {
+  // 1) 去掉 markdown 代码块包裹（```json ... ```）
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/)
+  const raw = fenced ? fenced[1] : text
+  // 2) 截取第一个 { 到最后一个 }，丢掉前后废话
+  const start = raw.indexOf('{')
+  const end = raw.lastIndexOf('}')
+  if (start === -1 || end === -1) throw new Error('未找到 JSON 内容')
+  return JSON.parse(raw.slice(start, end + 1))
+}
+
 async function experiment4_StructuredFewShot() {
-  console.log('========== 实验4：结构化 Few-shot（工程实战）==========')
+  console.log('========== 实验4：结构化 Few-shot（工程实战·修复版）==========')
   console.log('场景：情感分析器——判断用户评论是正面/负面/中性\n')
 
   const analyzePrompt = `
-分析以下用户评论的情感倾向，输出 JSON 格式：{"sentiment":"正面/负面/中性", "confidence": 0.0~1.0}
+分析以下用户评论的情感倾向，只输出一个 JSON 对象，不要任何解释、不要 markdown 代码块。
+格式：{"sentiment":"正面/负面/中性", "confidence": 0.0~1.0}
 
 示例：
   评论："超好用，强烈推荐" → {"sentiment":"正面", "confidence":0.95}
   评论："还行吧，一般般" → {"sentiment":"中性", "confidence":0.60}
-  评论":"等了一个小时还没发货，差评" → {"sentiment":"负面", "confidence":0.90}
+  评论："等了一个小时还没发货，差评" → {"sentiment":"负面", "confidence":0.90}
 
 现在分析这条评论：
 "东西不错但物流太慢了，勉强接受"
@@ -204,13 +218,13 @@ async function experiment4_StructuredFewShot() {
     { role: 'user', content: analyzePrompt },
   ])
 
-  console.log(`🤖 模型输出：${result}`)
+  console.log(`🤖 模型原始输出：${result}`)
   try {
-    const parsed = JSON.parse(result)
-    console.log(`   解析成功：${JSON.stringify(parsed)}`)
+    const parsed = extractJson(result)
+    console.log(`✅ 解析成功：${JSON.stringify(parsed)}`)
     console.log(`   情感：${parsed.sentiment}，置信度：${parsed.confidence}`)
   } catch {
-    console.log('   ⚠️ JSON 解析失败，可能需要调整 prompt')
+    console.log('   ⚠️ 仍然解析失败，检查 prompt 约束或换更强模型')
   }
   console.log('💡 这种"例子 + JSON 输出"的模式是你未来 80% 工作的样子\n')
 }
