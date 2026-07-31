@@ -62,6 +62,22 @@
 
 ---
 
+## 2026-07-31 | 第3周脚手架已就绪（待运行）
+
+**准备工作（由 AI 助手生成）：**
+- `week3-ai-sdk-basics.ts`：终端版 SDK 入门，不装网页依赖就能跑，先认识 `streamText` API
+- `week3-chat-app/`：完整 Next.js 14 + AI SDK v4 流式聊天应用
+  - `app/api/chat/route.ts`：服务端中转，用 `streamText` + `toDataStreamResponse()` 调 Ollama
+  - `app/page.tsx`：客户端 `useChat()` hook，自动管理对话历史 + 流式渲染
+  - Ollama 通过 OpenAI 兼容接口 `http://localhost:11434/v1` 接入
+
+**下一步（待执行）：**
+1. 跑终端版：`npm install ai @ai-sdk/openai` → `npx tsx week3-ai-sdk-basics.ts`
+2. 跑网页版：`cd week3-chat-app && npm install && npm run dev` → 打开 http://localhost:3000
+3. 理解 SDK 相比前两周手搓 fetch 的封装价值
+
+---
+
 <details>
 <summary>📅 日志规范</summary>
 
