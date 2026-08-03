@@ -16,6 +16,7 @@ export async function POST(req: Request) {
 
   const result = streamText({
     model: ollama('qwen2.5'),
+    system: '你是一个简洁、helpful 的中文助手，回答控制在两句话以内。',
     messages,
   })
 
