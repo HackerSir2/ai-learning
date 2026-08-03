@@ -27,10 +27,10 @@ async function main() {
   console.log('🤖 用 Vercel AI SDK 调用本地 qwen2.5（流式）...\n')
 
   // streamText 就是你前两周手写的 "fetch + 流式读取" 的封装
-// Vercel AI SDK v5+ 破坏性变更：
-//   `system` 不能再写在 messages 数组里，必须挪到顶层 system 参数
-//   （v4 及以下写在 messages 里照样能跑）
-const result = streamText({
+  // Vercel AI SDK v5+ 破坏性变更：
+  //   `system` 不能再写在 messages 数组里，必须挪到顶层 system 参数
+  //   （v4 及以下写在 messages 里照样能跑）
+  const result = streamText({
     model: ollama('qwen2.5'),
     system: '你是一个简洁的中文助手，用一句话回答。',  // ← 顶层，不再在 messages 里
     messages: [
@@ -45,8 +45,8 @@ const result = streamText({
   console.log('\n\n✅ AI SDK 基础调用完成')
 
   // 额外：等你跑通后，可以解开下面这段，看看 SDK 还能直接给"完整文本"
-  // const full = await result.text
-  // console.log('\n【完整文本版本】\n' + full)
+  const full = await result.text
+  console.log('\n【完整文本版本】\n' + full)
 }
 
 main().catch(console.error)
