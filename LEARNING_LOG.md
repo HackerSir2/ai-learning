@@ -62,19 +62,34 @@
 
 ---
 
-## 2026-07-31 | 第3周脚手架已就绪（待运行）
+## 2026-08-03 | 第3周：基础 + 进阶功能全部跑通 ✅
 
-**准备工作（由 AI 助手生成）：**
-- `week3-ai-sdk-basics.ts`：终端版 SDK 入门，不装网页依赖就能跑，先认识 `streamText` API
-- `week3-chat-app/`：完整 Next.js 14 + AI SDK v4 流式聊天应用
-  - `app/api/chat/route.ts`：服务端中转，用 `streamText` + `toDataStreamResponse()` 调 Ollama
-  - `app/page.tsx`：客户端 `useChat()` hook，自动管理对话历史 + 流式渲染
-  - Ollama 通过 OpenAI 兼容接口 `http://localhost:11434/v1` 接入
+**完成任务：**
+- 跑通终端版 `week3-ai-sdk-basics.ts`：用 AI SDK 的 `streamText` 调本地 qwen2.5，逐字流式输出
+- 跑通网页版 `week3-chat-app/`：在浏览器里实现 ChatGPT 式对话界面
+- 修复 AI SDK v5+ 破坏性变更：`system` 不能再放在 `messages` 数组里，必须移到 `streamText` 顶层参数
+- 实现三个进阶功能：
+  1. **角色切换**：页面上方下拉框切换“通用/程序员/诗人”，通过 `body: { system }` 动态传给服务端
+  2. **停止生成**：生成过程中按钮变成“停止”，调用 `useChat` 返回的 `stop()` 取消流式请求
+  3. **localStorage 持久化**：刷新页面或重开浏览器，历史对话自动恢复
 
-**下一步（待执行）：**
-1. 跑终端版：`npm install ai @ai-sdk/openai` → `npx tsx week3-ai-sdk-basics.ts`
-2. 跑网页版：`cd week3-chat-app && npm install && npm run dev` → 打开 http://localhost:3000
-3. 理解 SDK 相比前两周手搓 fetch 的封装价值
+**踩到的真坑（重点）：**
+- AI SDK v7 的 API 和网上 v4 教程不同：`messages` 数组里写 `{role:'system',...}` 会抛 `InvalidPromptError`
+- 修复：服务端用 `convertToCoreMessages(messages)`，system 单独作为顶层参数
+- `useChat` 的 `body` 字段会把自定义字段一起 POST 给 `/api/chat`，服务端从 `req.json()` 里解构即可
+
+**核心收获：**
+- Vercel AI SDK 是把“fetch + reader + buffer + 状态管理”做了工程化封装
+- `useChat` 一个 hook 能省 80% 的胶水代码，但要熟悉 v5+ 的新参数（`status` 替代 `isLoading`、`body` 传额外字段）
+- 产品级 AI 聊天应用 = SDK 封装 + 自己的业务逻辑（角色、停止、持久化）
+
+**代码文件：**
+- `week3-ai-sdk-basics.ts`
+- `week3-chat-app/app/api/chat/route.ts`
+- `week3-chat-app/app/page.tsx`
+
+**下一步：**
+- 第3周毕业，准备进入第4周：AI 聊天助手项目实战（例如基于角色的知识库问答）
 
 ---
 
